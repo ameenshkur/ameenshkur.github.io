@@ -6,7 +6,7 @@ var portfolioLenis = null;
   function updateScrolling() {
     if (portfolioLenis) { portfolioLenis.destroy(); portfolioLenis = null; }
     if (!motion.matches) {
-      portfolioLenis = new Lenis({ wrapper: document.body, content: document.body, autoRaf: true, anchors: true, allowNestedScroll: true,
+      portfolioLenis = new Lenis({ wrapper: document.body, content: document.body, autoRaf: true, anchors: true, allowNestedScroll: true, naiveDimensions: true,
         prevent: function () { return document.body.style.overflow === 'hidden'; } });
     }
   }
