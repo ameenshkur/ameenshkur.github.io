@@ -15,6 +15,14 @@ var portfolioLenis = null;
   else if (motion.addListener) motion.addListener(updateScrolling);
 })();
 
+// The page scrolls inside the body, so send the brand link to its actual top.
+document.querySelector('.nav-logo').addEventListener('click', function (event) {
+  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  event.stopPropagation();
+  if (portfolioLenis) portfolioLenis.scrollTo(0);
+  else document.body.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+});
 // ── Video aspect ratios (populated by oEmbed fetch) ───────────
 var videoAspects = {};
 
